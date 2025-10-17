@@ -1,0 +1,9 @@
+*.py[cod]
+__pycache__
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+_build/
+.vscode/
