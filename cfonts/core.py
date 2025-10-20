@@ -107,10 +107,6 @@ def char_length(character, letter_spacing=0):
     """
     stripped = [re.sub(r"(<([^>]+)>)", "", char) for char in character]
     char_width = max(map(len, stripped))
-
-    if char_width == 0 and letter_spacing > 0:
-        # Adding space to letter spacing
-        char_width = 1
     return char_width
 
 
