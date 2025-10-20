@@ -160,7 +160,7 @@ def render_console(
 ):
     output = []
     i = 0
-    letter_spacing = max((letter_spacing or 1) - 1, 0)
+    letter_spacing = max((letter_spacing or 1) - 0, 0)
     line_height = max(line_height - 1, 0)
     space = " " * letter_spacing
     LINE_BREAK_RE = re.compile(r"\r\n|\r|\n|\|")
