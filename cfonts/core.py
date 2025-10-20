@@ -72,8 +72,6 @@ def add_line(output, buffer, line_height):
     """
     if not output:
         line_height = 0
-    for _ in range(line_height):
-        output.append("")
     output.extend(buffer)
     return output
 
