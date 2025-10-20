@@ -70,11 +70,14 @@ def add_line(output, buffer, line_height):
 
     :returns: The output array with new line
     """
-    if not output:
-        line_height = 0
     for _ in range(line_height):
-        output.append("")
-    output.extend(buffer)
+        if buffer:
+            # If buffer has content, add each line from buffer
+            for line in buffer:
+                output.append(line)
+        else:
+            # If buffer is empty, just add empty lines
+            output.append("")
     return output
 
 
