@@ -173,10 +173,6 @@ def render_console(
         if len(line) > size[0]:
             output_lines[i : i + 1] = line[: size[0]].strip(), line[size[0] :].strip()
             line = output_lines[i]
-        if len(colors) > 0 and colors[0] == COLORS.candy:
-            output.append("".join(colorize(c, 1, colors) for c in line))
-        else:
-            output.append(line)
 
         output = align_text(output, len(line), 1, align, size)
         output = add_line(output, [], line_height)
