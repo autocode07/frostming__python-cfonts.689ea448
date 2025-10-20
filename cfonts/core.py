@@ -105,13 +105,11 @@ def char_length(character, letter_spacing=0):
     :param letter_spacing: The user defined letter spacing
     :returns: The length of a longest line in a character
     """
-    stripped = [re.sub(r"(<([^>]+)>)", "", char) for char in character]
-    char_width = max(map(len, stripped))
-
-    if char_width == 0 and letter_spacing > 0:
-        # Adding space to letter spacing
-        char_width = 1
-    return char_width
+    if not character:
+        return letter_spacing
+    
+    max_length = max(len(line) for line in character)
+    return max_length + letter_spacing
 
 
 def align_text(output, line_length, character_lines, align, size=SIZE):
