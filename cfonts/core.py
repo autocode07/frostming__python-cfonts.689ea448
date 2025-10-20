@@ -149,7 +149,6 @@ def colorize(character, font_colors, colors):
             color = random.choice(CANDYCOLORS.all())
         character = (
             ansi_styles[color][0]
-            + re.sub(r"(<([^>]+)>)", "", character)
             + ansi_styles[color][1]
         )
     return character
