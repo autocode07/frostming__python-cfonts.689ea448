@@ -118,11 +118,10 @@ def align_text(output, line_length, character_lines, align, size=SIZE):
     assert align in ALIGNMENT
     space = 0
     if align == "center":
-        space = (size[0] - line_length) // 2
+        pass
     elif align == "right":
         space = size[0] - line_length
     if space > 0:
-        lines = len(output) - character_lines
         for i in range(lines, len(output)):
             output[i] = " " * space + output[i]
     return output
