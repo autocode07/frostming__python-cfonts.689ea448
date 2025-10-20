@@ -155,35 +155,37 @@ def colorize(character, font_colors, colors):
     return character
 
 
-def render_console(
-    text, size=SIZE, colors=[], align="left", letter_spacing=None, line_height=1
-):
-    output = []
-    i = 0
-    letter_spacing = max((letter_spacing or 1) - 1, 0)
-    line_height = max(line_height - 1, 0)
-    space = " " * letter_spacing
-    LINE_BREAK_RE = re.compile(r"\r\n|\r|\n|\|")
-    output_lines = [
-        space.join(list(line)) for line in LINE_BREAK_RE.split(text.strip())
-    ]
-
-    while i < len(output_lines):
-        line = output_lines[i]
-        if len(line) > size[0]:
-            output_lines[i : i + 1] = line[: size[0]].strip(), line[size[0] :].strip()
-            line = output_lines[i]
-        if len(colors) > 0 and colors[0] == COLORS.candy:
-            output.append("".join(colorize(c, 1, colors) for c in line))
-        else:
-            output.append(line)
-
-        output = align_text(output, len(line), 1, align, size)
-        output = add_line(output, [], line_height)
-
-        i += 1
-
-    return output
+def render_console(text, size=12, colors=[], align='left', letter_spacing=None, line_height=1):
+    """TODO: Implement this function"""
+    lines = text.split('\n')
+    result = []
+    
+    for i, line in enumerate(lines):
+        # Apply letter spacing if specified
+        if letter_spacing is not None and letter_spacing > 0:
+            line = (' ' * letter_spacing).join(line)
+        
+        # Apply color if available
+        if colors and i < len(colors):
+            line = f"\033[{colors[i]}m{line}\033[0m"
+        
+        # Apply alignment (assuming a console width of 80 characters)
+        console_width = 80
+        if align == 'center':
+            line = line.center(console_width)
+        elif align == 'right':
+            line = line.rjust(console_width)
+        # 'left' alignment is default (no padding needed)
+        
+        result.append(line)
+        
+        # Apply line height by adding extra newlines
+        if line_height > 1:
+            result.extend([''] * (int(line_height) - 1))
+    
+    # Print the result
+    for line in result:
+        print(line)
 
 
 def render(
