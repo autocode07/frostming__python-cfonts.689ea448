@@ -34,16 +34,19 @@ for k, v in ANSI_COLORS.items():
 
 class Font:
     def __init__(self, name):
-        self.name = name
-        if name == FONTFACES.console:
-            self.colors = 1
-            self.lines = 1
-            return
-        font_file = os.path.abspath(
-            os.path.join(os.path.dirname(__file__), "fonts/{}.json".format(name))
-        )
-        font_face = json.loads(open(font_file, "rb").read().decode("utf-8"))
-        self.__dict__.update(font_face)
+        """TODO: Implement this function"""
+        # Load font data from JSON file
+        font_path = os.path.join(os.path.dirname(__file__), 'fonts', f'{name}.json')
+    
+        with open(font_path, 'r', encoding='utf-8') as f:
+            font_data = json.load(f)
+    
+        # Set font attributes from loaded data
+        self.lines = font_data['lines']
+        self.letterspace = font_data['letterspace']
+        self.chars = font_data['chars']
+        self.colors = font_data['colors']
+        self.buffer = font_data['buffer']
 
     def add_letter_spacing(self, output, colors, letter_spacing):
         lines = len(output) - self.lines
