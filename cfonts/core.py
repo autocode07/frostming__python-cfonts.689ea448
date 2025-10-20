@@ -95,7 +95,7 @@ def clean_input(text, allowed_chars=CHARS):
     :param allowed_chars: Allowed characters
     :returns: The filtered input text
     """
-    return "".join(c for c in text if c.upper() in allowed_chars)
+    return ''.join([char for char in text if char in allowed_chars])
 
 
 def char_length(character, letter_spacing=0):
