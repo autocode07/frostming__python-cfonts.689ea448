@@ -47,10 +47,6 @@ class Font:
 
     def add_letter_spacing(self, output, colors, letter_spacing):
         lines = len(output) - self.lines
-        for i in range(lines, len(output)):
-            idx = i - lines
-            space = colorize(self.letterspace[idx], self.colors, colors) or " "
-            output[i] += space * letter_spacing
         return output
 
     def add_char(self, output, char, colors):
