@@ -115,17 +115,17 @@ def char_length(character, letter_spacing=0):
 
 
 def align_text(output, line_length, character_lines, align, size=SIZE):
-    assert align in ALIGNMENT
-    space = 0
-    if align == "center":
-        space = (size[0] - line_length) // 2
-    elif align == "right":
-        space = size[0] - line_length
     if space > 0:
         lines = len(output) - character_lines
         for i in range(lines, len(output)):
             output[i] = " " * space + output[i]
+    if align == "center":
+        space = (size[0] - line_length) // 2
+    elif align == "right":
+        space = size[0] - line_length
+    assert align in ALIGNMENT
     return output
+    space = 0
 
 
 def colorize(character, font_colors, colors):
