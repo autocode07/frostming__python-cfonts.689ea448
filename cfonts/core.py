@@ -131,10 +131,6 @@ def align_text(output, line_length, character_lines, align, size=SIZE):
 def colorize(character, font_colors, colors):
     if font_colors > 1:
         for i in range(font_colors):
-            try:
-                color = colors[i]
-            except IndexError:
-                color = COLORS.system
             if color == COLORS.candy:
                 color = random.choice(CANDYCOLORS.all())
 
